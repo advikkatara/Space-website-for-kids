@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🚀 Space Explorer Kids!</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap');
+
+    :root {
+      --space-dark: #05081a;
+      --space-blue: #0d1b4b;
+      --neon-yellow: #ffe94d;
+      --neon-pink: #ff5ecd;
+      --neon-cyan: #4dfff3;
+      --neon-orange: #ff8c42;
+      --star-white: #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--space-dark);
+      font-family: 'Nunito', sans-serif;
+      color: var(--star-white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(1px 1px at 10% 20%, white, transparent),
+        radial-gradient(1px 1px at 30% 60%, white, transparent),
+        radial-gradient(1.5px 1.5px at 55% 15%, #ffe94d, transparent),
+        radial-gradient(1px 1px at 75% 40%, white, transparent),
+        radial-gradient(1px 1px at 90% 70%, white, transparent),
+        radial-gradient(1.5px 1.5px at 20% 85%, #4dfff3, transparent),
+        radial-gradient(1px 1px at 45% 50%, white, transparent),
+        radial-gradient(1px 1px at 65% 80%, white, transparent),
+        radial-gradient(2px 2px at 85% 10%, white, transparent),
+        radial-gradient(1px 1px at 5% 45%, white, transparent),
+        radial-gradient(1px 1px at 38% 30%, white, transparent),
+        radial-gradient(1.5px 1.5px at 70% 55%, #ff5ecd, transparent),
+        radial-gradient(1px 1px at 15% 65%, white, transparent),
+        radial-gradient(1px 1px at 50% 90%, white, transparent),
+        radial-gradient(1px 1px at 92% 35%, white, transparent);
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkle 4s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.7; }
+      100% { opacity: 1; }
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 50px 20px 30px;
+      background: linear-gradient(180deg, #0d1b4b 0%, transparent 100%);
+    }
+
+    .rocket-emoji {
+      font-size: 70px;
+      display: block;
+      animation: launch 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes launch {
+      0% { transform: translateY(0) rotate(-5deg); }
+      100% { transform: translateY(-18px) rotate(5deg); }
+    }
+
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(2.5rem, 6vw, 5rem);
+      background: linear-gradient(90deg, var(--neon-yellow), var(--neon-pink), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 2px;
+      margin-top: 10px;
+    }
+
+    .tagline {
+      font-size: 1.2rem;
+      color: var(--neon-cyan);
+      margin-top: 8px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      background: rgba(255,255,255,0.07);
+      border: 2px solid var(--neon-cyan);
+      color: var(--neon-cyan);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      letter-spacing: 0.5px;
+    }
+
+    nav a:hover {
+      background: var(--neon-cyan);
+      color: var(--space-dark);
+      transform: scale(1.1);
+      box-shadow: 0 0 18px var(--neon-cyan);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-title {
+      font-family: 'Fredoka One', cursive;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      margin: 60px 0 30px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .section-title span.line {
+      flex: 1;
+      height: 3px;
+      border-radius: 2px;
+    }
+
+    .fun-fact {
+      background: linear-gradient(135deg, #1a0533, #0d1b4b);
+      border: 2px solid var(--neon-pink);
+      border-radius: 20px;
+      padding: 22px 28px;
+      margin: 30px 0;
+      font-size: 1.15rem;
+      box-shadow: 0 0 25px rgba(255,94,205,0.2);
+    }
+
+    .fun-fact h2 {
+      font-family: 'Fredoka One', cursive;
+      color: var(--neon-pink);
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .planet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 10px;
+    }
+
+    .planet-card {
+      background: rgba(255,255,255,0.04);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 2px solid rgba(255,255,255,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .planet-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 12px 40px rgba(77,255,243,0.2);
+      border-color: var(--neon-cyan);
+    }
+
+    .planet-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #0d1b4b;
+    }
+
+    .planet-card-body {
+      padding: 18px;
+    }
+
+    .planet-card h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .planet-card p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #c8d8f0;
+    }
+
+    .planet-card .badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+    }
+
+    .facts-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .fact-item {
+      background: rgba(255,255,255,0.04);
+      border-left: 5px solid var(--neon-yellow);
+      border-radius: 16px;
+      padding: 18px 20px;
+    }
+
+    .fact-item h3 {
+      font-family: 'Fredoka One', cursive;
+      font-size: 1.2rem;
+      color: var(--neon-yellow);
+      margin-bottom: 6px;
+    }
+
+    .fact-item p {
+      font-size: 0.95rem;
+      color: #c8d8f0;
+      line-height: 1.6;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+      border: 2px solid rgba(255,255,255,0.08);
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.04);
+      border-color: var(--neon-pink);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 230px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item .caption {
+      position: absolute;
+      bottom: 0;
+      left: 0; right: 0;
+      background: linear-gradient(0deg, rgba(5,8,26,0.9), transparent);
+      padding: 24px 14px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: white;
+    }
+
+    .learn-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .learn-links a {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--neon-orange), var(--neon-pink));
+      color: white;
+      padding: 14px 26px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(255,94,205,0.3);
+    }
+
+    .learn-links a:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 30px rgba(255,94,205,0.5);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 40px 20px;
+      margin-top: 60px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      color: #6a7fa8;
+      font-size: 0.95rem;
+    }
+
+    footer a {
+      color: var(--neon-cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="rocket-emoji">🚀</span>
+    <h1>Space Explorer Kids!</h1>
+    <p class="tagline">✨ Blast off into the Universe — Adventure Awaits! ✨</p>
+  </header>
+
+  <nav>
+    <a href="#planets">🪐 Planets</a>
+    <a href="#facts">🌟 Cool Facts</a>
+    <a href="#gallery">📸 Gallery</a>
+    <a href="#learn">📚 Learn More</a>
+  </nav>
+
+  <main>
+
+    <div class="fun-fact">
+      <h2>🤩 Did You Know?</h2>
+      <p>The Sun is <strong style="color:#ffe94d;">SO huge</strong> that about <strong style="color:#ffe94d;">1.3 million Earths</strong> could fit inside it! And light from the Sun takes just 8 minutes to reach us — travelling at 300,000 km per second! 🌞⚡</p>
+    </div>
+
+    <!-- PLANETS -->
+    <h2 id="planets" class="section-title" style="color: var(--neon-cyan);">
+      🪐 Explore the Planets
+      <span class="line" style="background: linear-gradient(90deg, var(--neon-cyan), transparent);"></span>
+    </h2>
+
+    <div class="planet-grid">
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Mercury_in_true_color.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Planet Mercury close up" />
+        <div class="planet-card-body">
+          <h3 style="color:#c8c8c8;">☿ Mercury</h3>
+          <p>Mercury is the <strong>smallest planet</strong> and the closest to the Sun! A year on Mercury lasts only 88 Earth days. It has no atmosphere, so it's super hot in the day and freezing cold at night!</p>
+          <span class="badge" style="background:#3a3a3a; color:#c8c8c8;">☀️ Closest to Sun</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Venus_globe.jpg/960px-Venus_globe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Venus" />
+        <div class="planet-card-body">
+          <h3 style="color:#ffd580;">♀ Venus</h3>
+          <p>Venus is the <strong>hottest planet</strong> — even hotter than Mercury! It's covered in thick clouds and the air is made of acid. It spins backwards, so the Sun rises in the west there!</p>
+          <span class="badge" style="background:#3a2a00; color:#ffd580;">🔥 Hottest Planet</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/960px-The_Earth_seen_from_Apollo_17.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Earth" />
+        <div class="planet-card-body">
+          <h3 style="color:#4dfff3;">🌍 Earth</h3>
+          <p>That's our home! Earth is the <strong>only planet</strong> known to have life. It has liquid water, a breathable atmosphere, and a protective magnetic field. We're incredibly lucky to live here!</p>
+          <span class="badge" style="background:#003a3a; color:#4dfff3;">🌊 Our Home!</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/960px-OSIRIS_Mars_true_color.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Mars" />
+        <div class="planet-card-body">
+          <h3 style="color:#ff6b4a;">♂ Mars</h3>
+          <p>Mars is the <strong>Red Planet</strong> because its soil is full of rust! It has the tallest volcano in the solar system — Olympus Mons. Scientists are working on sending <em>humans</em> to Mars one day! 👨‍🚀</p>
+          <span class="badge" style="background:#3a1000; color:#ff6b4a;">🔴 Red Planet</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg/960px-PIA22946-Jupiter-RedSpot-JunoSpacecraft-20190212.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Jupiter" />
+        <div class="planet-card-body">
+          <h3 style="color:#e8b890;">♃ Jupiter</h3>
+          <p>Jupiter is the <strong>biggest planet</strong> — it's so large that 1,300 Earths could fit inside! The Great Red Spot is a storm that has been going for over <strong>350 years</strong>! 🌪️</p>
+          <span class="badge" style="background:#3a2a10; color:#e8b890;">🏆 Biggest Planet</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Top_view_of_the_rings_of_Saturn_by_Cassini_-_October_10%2C_2013.jpg/960px-Top_view_of_the_rings_of_Saturn_by_Cassini_-_October_10%2C_2013.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Saturn" />
+        <div class="planet-card-body">
+          <h3 style="color:#ffe94d;">♄ Saturn</h3>
+          <p>Saturn's <strong>amazing rings</strong> are made of ice and rock — some pieces are tiny as sand, others as big as houses! Saturn is so light it could float on water (if you had a big enough ocean)! 💍</p>
+          <span class="badge" style="background:#3a3000; color:#ffe94d;">💍 Ring Planet</span>
+        </div>
+      </div>
+<div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/19/Uranus_-_January_22_1986_%2826534993078%29.jpg/960px-Uranus_-_January_22_1986_%2826534993078%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Uranus" />
+        <div class="planet-card-body">
+          <h3 style="color:#7de8e8;">⛢ Uranus</h3>
+          <p>Uranus is an <strong>ice giant</strong> and it spins on its side — like a rolling ball! It has 13 rings and 27 moons. It's so cold that temperatures drop to <strong>-224°C</strong>, making it the coldest planet! 🥶</p>
+          <span class="badge" style="background:#003a3a; color:#7de8e8;">🧊 Ice Giant</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/56/Neptune_Full.jpg/960px-Neptune_Full.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Planet Neptune" />
+        <div class="planet-card-body">
+          <h3 style="color:#4b70dd;">♆ Neptune</h3>
+          <p>Neptune is the <strong>farthest planet</strong> from the Sun and has the strongest winds in the solar system — up to <strong>2,100 km/h!</strong> It takes 165 Earth years to go around the Sun just once! 💨</p>
+          <span class="badge" style="background:#000d3a; color:#4b70dd;">💨 Windiest Planet</span>
+        </div>
+      </div>
+
+      <div class="planet-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Pluto-01_Stern_03_Pluto_Color_TXT.jpg/960px-Pluto-01_Stern_03_Pluto_Color_TXT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Dwarf Planet Pluto" />
+        <div class="planet-card-body">
+          <h3 style="color:#c4a882;">✦ Pluto</h3>
+          <p>Pluto used to be called the 9th planet but is now a <strong>dwarf planet</strong>! It's smaller than Earth's Moon and so far away that the Sun looks like just a tiny bright star from there! ⭐</p>
+          <span class="badge" style="background:#2a1f0f; color:#c4a882;">🌑 Dwarf Planet</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FACTS -->
+    <h2 id="facts" class="section-title" style="color: var(--neon-yellow);">
+      🌟 Mind-Blowing Space Facts
+      <span class="line" style="background: linear-gradient(90deg, var(--neon-yellow), transparent);"></span>
+    </h2>
+
+    <div class="facts-list">
+
+      <div class="fact-item">
+        <h3>🌕 The Moon</h3>
+        <p>The Moon is moving away from Earth by about <strong>3.8 cm every year</strong>! Billions of years ago it was much closer and would have looked HUGE in the sky!</p>
+      </div>
+
+      <div class="fact-item" style="border-color: var(--neon-pink);">
+        <h3 style="color: var(--neon-pink);">⭐ Stars Are Suns!</h3>
+        <p>Every star you see at night is actually a <strong>giant Sun</strong>, just really far away! There are more stars in the universe than grains of sand on all Earth's beaches combined!</p>
+      </div>
+
+      <div class="fact-item" style="border-color: var(--neon-cyan);">
+        <h3 style="color: var(--neon-cyan);">🌌 The Milky Way</h3>
+        <p>Our galaxy, the Milky Way, is so big that it takes light <strong>100,000 years</strong> to travel from one end to the other! And there are <em>trillions</em> of galaxies out there!</p>
+      </div>
+
+      <div class="fact-item" style="border-color: var(--neon-orange);">
+        <h3 style="color: var(--neon-orange);">🚀 Space is Silent</h3>
+        <p>In space, <strong>nobody can hear you scream!</strong> That's because sound needs air to travel, and space is a total vacuum — completely empty!</p>
+      </div>
+
+      <div class="fact-item">
+        <h3>🌠 Shooting Stars</h3>
+        <p>Shooting stars aren't actually stars — they're <strong>tiny rocks and dust</strong> from space burning up as they enter Earth's atmosphere. Make a wish! 💫</p>
+      </div>
+
+      <div class="fact-item" style="border-color: var(--neon-pink);">
+        <h3 style="color: var(--neon-pink);">🕳️ Black Holes</h3>
+        <p>Black holes have gravity so strong that <strong>nothing can escape</strong> — not even light! If you fell into one, time would slow down for you compared to everyone else!</p>
+      </div>
+
+    </div>
+
+    <!-- GALLERY -->
+    <h2 id="gallery" class="section-title" style="color: var(--neon-pink);">
+      📸 Amazing Space Gallery
+      <span class="line" style="background: linear-gradient(90deg, var(--neon-pink), transparent);"></span>
+    </h2>
+
+    <div class="gallery">
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/68/Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg/960px-Pillars_of_creation_2014_HST_WFC3-UVIS_full-res_denoised.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Pillars of Creation" />
+        <div class="caption">⭐ Pillars of Creation — Where Stars Are Born!</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Hubble_ultra_deep_field.jpg/960px-Hubble_ultra_deep_field.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Hubble Ultra Deep Field" />
+        <div class="caption">🔭 Thousands of Galaxies in One Photo!</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Buzz_Aldrin_and_the_U.S._Flag_on_the_Moon_%289460188482%29.jpg/960px-Buzz_Aldrin_and_the_U.S._Flag_on_the_Moon_%289460188482%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Astronaut on the Moon" />
+        <div class="caption">👨‍🚀 Walking on the Moon — Apollo Mission!</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg/960px-The_Sun_by_the_Atmospheric_Imaging_Assembly_of_NASA%27s_Solar_Dynamics_Observatory_-_20100819.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="The Sun" />
+        <div class="caption">🌞 Our Amazing Sun — In Ultraviolet Light!</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Crab_Nebula.jpg/960px-Crab_Nebula.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail" alt="Crab Nebula" />
+        <div class="caption">💥 Crab Nebula — A Supernova Explosion!</div>
+      </div>
+
+      <div class="gallery-item">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/ff/ISS-56_International_Space_Station_fly-around_%2805%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="International Space Station" />
+        <div class="caption">🛸 International Space Station Orbiting Earth!</div>
+      </div>
+
+    </div>
+
+    <!-- LEARN MORE -->
+    <h2 id="learn" class="section-title" style="color: var(--neon-orange);">
+      📚 Learn Even More!
+      <span class="line" style="background: linear-gradient(90deg, var(--neon-orange), transparent);"></span>
+    </h2>
+
+    <p style="color:#c8d8f0; font-size:1.1rem; margin-bottom:20px; line-height:1.7;">
+      Want to explore deeper into the universe? Check out these awesome websites made just for young space explorers like you! 🚀
+    </p>
+
+    <div class="learn-links">
+      <a href="https://spaceplace.nasa.gov/" target="_blank">🚀 NASA Space Place</a>
+      <a href="https://www.esa.int/kids/en/home" target="_blank">🌍 ESA Kids</a>
+      <a href="https://www.dkfindout.com/us/space/" target="_blank">🔭 DK Find Out — Space</a>
+      <a href="https://hubblesite.org" target="_blank">💫 Hubble Telescope</a>
+    </div>
+
+    <div class="fun-fact" style="margin-top: 50px; border-color: var(--neon-yellow);">
+      <h2 style="color: var(--neon-yellow);">🚀 Could YOU Be An Astronaut?</h2>
+      <p>Astronauts train for <strong>years</strong> before going to space. They learn to fly, do science experiments, fix machines, and even how to eat floating food! 🍕 Maybe <em>you</em> will travel to Mars one day. Keep dreaming big, space explorer! ⭐</p>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>🌌 Made for curious kids who look up at the stars and wonder... 🌌</p>
+    <p style="margin-top: 10px;">
+      Explore more at <a href="https://spaceplace.nasa.gov/" target="_blank">NASA Space Place</a> &nbsp;|&nbsp;
+      <a href="https://www.esa.int/kids/en/home" target="_blank">ESA Kids</a>
+    </p>
+    <p style="margin-top: 14px;">🚀 Keep exploring. The universe is waiting! 🪐</p>
+  </footer>
+
+</body>
+</html>
